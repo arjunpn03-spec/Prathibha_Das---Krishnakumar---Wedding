@@ -1,0 +1,2923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Wedding Invitation — Prathibha Das &amp; Krishnakumar</title>
+
+  <!-- Open Graph / WhatsApp Link Preview Metadata -->
+  <meta name="description" content="Wednesday, 19 May 2027 • Muhurtham 9:30 AM – 10:30 AM • Prasanna Lakshmi Kalyana Mandapam, Palakkad" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Wedding Invitation — Prathibha Das &amp; Krishnakumar" />
+  <meta property="og:description" content="Wednesday, 19 May 2027 • Prasanna Lakshmi Kalyana Mandapam, Palakkad" />
+  <meta property="og:image" content="couple.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#faf4ec" />
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Great Vibes & Noto Serif Malayalam -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Noto+Serif+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================= */
+    :root {
+      --bg-parchment: #faf4ec;
+      --bg-card: #fffdf9;
+      --maroon: #6b1d2a;
+      --maroon-deep: #4e111d;
+      --maroon-dark: #330811;
+      --gold-royal: #d4af37;
+      --gold-muted: #9e7b2e;
+      --gold-soft: #e2cfa2;
+      --ink-primary: #3b2622;
+      --ink-secondary: #6e554e;
+      --shadow-card: 0 12px 32px rgba(78, 17, 29, 0.09);
+      --shadow-soft: 0 8px 22px rgba(78, 17, 29, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background-color: var(--bg-parchment);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(107, 29, 42, 0.05) 0%, transparent 48%);
+      color: var(--ink-primary);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.cover-locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    body.lang-ml {
+      font-family: 'Noto Serif Malayalam', Georgia, serif;
+    }
+
+    body.lang-ml .i18n-text,
+    body.lang-ml .i18n-eyebrow,
+    body.lang-ml .i18n-script {
+      font-family: 'Noto Serif Malayalam', Georgia, serif !important;
+      letter-spacing: 0.01em !important;
+      text-transform: none !important;
+      font-style: normal !important;
+    }
+
+    button {
+      font-family: inherit;
+      border: 0;
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .invite-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      opacity: 0.92;
+      transform: translateY(14px) scale(0.985);
+      transition: opacity 0.85s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.hero-rising .invite-shell,
+    body:not(.cover-locked) .invite-shell {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* =========================================================================
+       2. FLOATING CONTROLS (LANGUAGE TOGGLE & COVER REPLAY) + PETAL CANVAS
+       ========================================================================= */
+    .floating-pill {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      z-index: 1100;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background-color: rgba(255, 253, 249, 0.94);
+      border: 1.25px solid var(--gold-royal);
+      color: var(--maroon);
+      font-family: 'Cinzel', 'Noto Serif Malayalam', Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      box-shadow: 0 6px 18px rgba(78, 17, 29, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.35s ease, visibility 0.35s ease, background-color 0.2s ease;
+    }
+
+    .floating-pill:active {
+      transform: scale(0.95);
+    }
+
+    #langToggleBtn {
+      left: 14px;
+    }
+
+    #coverReplayBtn {
+      right: 14px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px);
+    }
+
+    #coverReplayBtn.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Continuous Flowing Flower Petals Canvas (Start to End) */
+    #petalCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1050;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Non-Blocking Toast Notification */
+    .toast-pill {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 24px);
+      z-index: 1200;
+      max-width: calc(100vw - 32px);
+      padding: 12px 20px;
+      border-radius: 999px;
+      background-color: var(--maroon-deep);
+      border: 1.25px solid var(--gold-royal);
+      color: #fffcf7;
+      font-family: 'Cormorant Garamond', 'Noto Serif Malayalam', Georgia, serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(51, 8, 17, 0.34);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast-pill.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* =========================================================================
+       3. CREATIVE 3D ROYAL SILK & GOLD-FOIL ENVELOPE COVER (#openingCover)
+       ========================================================================= */
+    #openingCover {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(24px, 4.5dvh, 38px);
+      padding: 64px 20px 36px;
+      overflow: hidden;
+      background-color: #faf4ec;
+      background-image:
+        radial-gradient(circle at 50% 48%, rgba(212, 175, 55, 0.16) 0%, rgba(250, 244, 236, 0.96) 58%, #f3e8da 100%);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.65s ease, visibility 0s linear 0.65s;
+    }
+
+    #openingCover.is-open {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    /* Faint Outer Corner Filigree Ornaments on the Cover Backdrop */
+    .cover-filigree {
+      position: absolute;
+      width: clamp(58px, 15vw, 88px);
+      height: clamp(58px, 15vw, 88px);
+      color: var(--gold-muted);
+      opacity: 0.42;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.6s ease;
+    }
+
+    .cover-filigree-tl { top: 14px; left: 14px; }
+    .cover-filigree-tr { top: 14px; right: 14px; transform: scaleX(-1); }
+    .cover-filigree-bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+    .cover-filigree-br { bottom: 14px; right: 14px; transform: scale(-1, -1); }
+
+    #openingCover.stage-3 .cover-filigree {
+      opacity: 0.15;
+    }
+
+    /* Minimalist Top Cover Emblem ("WEDDING INVITATION" ONLY) */
+    .cover-header-emblem {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      cursor: pointer;
+      transition: opacity 0.32s ease, transform 0.32s ease;
+    }
+
+    #openingCover.stage-1 .cover-header-emblem {
+      opacity: 0;
+      transform: translateY(-16px);
+      pointer-events: none;
+    }
+
+    .cover-title-only {
+      margin: 8px 0;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.05rem, 4.4vw, 1.32rem);
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      line-height: 1.4;
+    }
+
+    body.lang-ml .cover-title-only {
+      font-size: clamp(1.08rem, 4.6vw, 1.32rem);
+      letter-spacing: 0.02em;
+    }
+
+    .cover-mini-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto;
+    }
+
+    .cover-mini-divider::before,
+    .cover-mini-divider::after {
+      content: '';
+      height: 1px;
+      width: 56px;
+      background: linear-gradient(90deg, transparent, var(--gold-royal), transparent);
+    }
+
+    .cover-mini-divider span {
+      color: var(--gold-royal);
+      font-size: 10px;
+      line-height: 1;
+    }
+
+    /* 3D Royal Maroon & Antique Gold Luxury Envelope Stage */
+    .envelope-perspective {
+      position: relative;
+      z-index: 10;
+      width: min(88vw, 350px);
+      height: 225px;
+      flex-shrink: 0;
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .envelope-assembly {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+    }
+
+    #openingCover.stage-4 .envelope-assembly {
+      transform: translateY(-18px) scale(1.06);
+      opacity: 0;
+    }
+
+    /* Warm Golden Ambient Glow Blooming Behind Envelope & Rising Card (Stage 3) */
+    .envelope-glow {
+      position: absolute;
+      inset: -32px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 50% 42%,
+        rgba(255, 240, 185, 0.92) 0%,
+        rgba(212, 175, 55, 0.44) 42%,
+        rgba(212, 175, 55, 0) 74%
+      );
+      opacity: 0;
+      transform: scale(0.65);
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.75s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #openingCover.stage-3 .envelope-glow {
+      opacity: 1;
+      transform: scale(1.28);
+    }
+
+    #openingCover.stage-4 .envelope-glow {
+      opacity: 0;
+      transform: scale(1.55);
+    }
+
+    /* Layer 1 (z-index: 1): Envelope Back Interior */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: 10px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.22) 0%, rgba(61, 11, 20, 0) 68%),
+        linear-gradient(160deg, #4b0f1b 0%, #3d0b14 100%);
+      border: 1.25px solid rgba(212, 175, 55, 0.65);
+      box-shadow:
+        0 20px 44px rgba(61, 11, 20, 0.36),
+        0 6px 16px rgba(61, 11, 20, 0.22);
+      pointer-events: none;
+    }
+
+    /* Layer 2 (z-index: 2): Hidden Ivory & Gold-Foil Mini Card (100% hidden while closed) */
+    #envelopeCard {
+      position: absolute;
+      width: 88%;
+      height: 185px;
+      left: 6%;
+      bottom: 12px;
+      z-index: 2;
+      border-radius: 10px;
+      padding: 7px;
+      background: linear-gradient(180deg, #fffdf9 0%, #f9f1e4 100%);
+      border: 1.25px solid var(--gold-royal);
+      box-shadow:
+        0 8px 20px rgba(61, 11, 20, 0.22),
+        inset 0 0 18px rgba(212, 175, 55, 0.12);
+      opacity: 0;
+      transform: translateY(0) scale(0.96);
+      pointer-events: none;
+      will-change: transform, opacity;
+      transition:
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease,
+        box-shadow 0.85s ease;
+    }
+
+    #openingCover.stage-3 #envelopeCard {
+      opacity: 1;
+      transform: translateY(-115px) scale(1.04);
+      box-shadow:
+        0 22px 46px rgba(61, 11, 20, 0.26),
+        0 0 28px rgba(212, 175, 55, 0.34);
+    }
+
+    #openingCover.stage-4 #envelopeCard {
+      opacity: 0;
+      transform: translateY(-132px) scale(1.14);
+    }
+
+    .envelope-card-inner {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(201, 162, 77, 0.58);
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background: radial-gradient(circle at 50% 45%, #fffef9 0%, #fbf3e6 100%);
+    }
+
+    .card-lotus-svg {
+      width: 30px;
+      height: 16px;
+      color: var(--gold-royal);
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .card-mini-monogram {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-royal);
+      background-color: var(--bg-parchment);
+      box-shadow: inset 0 0 0 3px var(--bg-card), inset 0 0 0 4px rgba(197, 160, 89, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--maroon);
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .card-invited-text {
+      margin: 0;
+      font-family: 'Great Vibes', Georgia, cursive;
+      font-size: clamp(1.32rem, 5vw, 1.62rem);
+      font-weight: 400;
+      line-height: 1.22;
+      color: var(--maroon);
+    }
+
+    body.lang-ml .card-invited-text {
+      font-size: clamp(0.92rem, 3.6vw, 1.1rem);
+    }
+
+    /* Layer 3 (z-index: 4): Envelope Front Pocket (Always in front of the card base) */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      border-radius: 10px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-pocket svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Layer 4 (z-index: 6 closed -> z-index: 1 once opened past 90deg): 3D Hinged Top Flap */
+    #envelopeFlap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      z-index: 6;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+
+    #openingCover.stage-2 #envelopeFlap {
+      transform: rotateX(175deg);
+    }
+
+    #openingCover.flap-behind #envelopeFlap {
+      z-index: 1;
+    }
+
+    .flap-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flap-face svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .flap-back {
+      transform: rotateX(180deg);
+    }
+
+    /* Layer 5 (z-index: 8): Sculpted 3D Antique Gold & Maroon Wax Seal Centered at Flap Tip */
+    .seal-anchor {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 8;
+      width: 94px;
+      height: 94px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.36s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-assembly {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: flat;
+      -webkit-transform-style: flat;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+    }
+
+    #openingCover.stage-4 .envelope-assembly {
+      transform: translateY(18px) scale(0.96);
+      opacity: 0;
+    }
+
+    /* Warm Golden Ambient Glow Blooming Behind Envelope & Rising Card (Stage 3) */
+    .envelope-glow {
+      position: absolute;
+      inset: -32px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 50% 42%,
+        rgba(255, 240, 185, 0.92) 0%,
+        rgba(212, 175, 55, 0.44) 42%,
+        rgba(212, 175, 55, 0) 74%
+      );
+      opacity: 0;
+      transform: scale(0.65);
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.75s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #openingCover.stage-3 .envelope-glow {
+      opacity: 1;
+      transform: scale(1.28);
+    }
+
+    #openingCover.stage-4 .envelope-glow {
+      opacity: 0;
+      transform: scale(1.55);
+    }
+
+    /* Layer 1 (z-index: 1): Envelope Back Interior */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: 10px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.22) 0%, rgba(61, 11, 20, 0) 68%),
+        linear-gradient(160deg, #4b0f1b 0%, #3d0b14 100%);
+      border: 1.25px solid rgba(212, 175, 55, 0.65);
+      box-shadow:
+        0 20px 44px rgba(61, 11, 20, 0.36),
+        0 6px 16px rgba(61, 11, 20, 0.22);
+      pointer-events: none;
+    }
+
+    /* Layer 2 (z-index: 3): Hidden Ivory & Gold-Foil Mini Card (100% hidden while closed) */
+    #envelopeCard {
+      position: absolute;
+      width: 88%;
+      height: 185px;
+      left: 6%;
+      bottom: 12px;
+      z-index: 3;
+      border-radius: 10px;
+      padding: 7px;
+      background: linear-gradient(180deg, #fffdf9 0%, #f9f1e4 100%);
+      border: 1.25px solid var(--gold-royal);
+      box-shadow:
+        0 8px 20px rgba(61, 11, 20, 0.22),
+        inset 0 0 18px rgba(212, 175, 55, 0.12);
+      opacity: 0;
+      transform: translateY(18px) scale(0.95);
+      pointer-events: none;
+      will-change: transform, opacity;
+      transition:
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.35s ease,
+        box-shadow 0.85s ease;
+    }
+
+    #openingCover.stage-3 #envelopeCard {
+      opacity: 1;
+      transform: translateY(-125px) scale(1);
+      box-shadow:
+        0 22px 46px rgba(61, 11, 20, 0.26),
+        0 0 28px rgba(212, 175, 55, 0.34);
+    }
+
+    #openingCover.stage-4 #envelopeCard {
+      opacity: 0;
+      transform: translateY(-140px) scale(1.08);
+    }
+
+    .envelope-card-inner {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(201, 162, 77, 0.58);
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background: radial-gradient(circle at 50% 45%, #fffef9 0%, #fbf3e6 100%);
+    }
+
+    .card-lotus-svg {
+      width: 30px;
+      height: 16px;
+      color: var(--gold-royal);
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .card-mini-monogram {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-royal);
+      background-color: var(--bg-parchment);
+      box-shadow: inset 0 0 0 3px var(--bg-card), inset 0 0 0 4px rgba(197, 160, 89, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--maroon);
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .card-invited-text {
+      margin: 0;
+      font-family: 'Great Vibes', Georgia, cursive;
+      font-size: clamp(1.32rem, 5vw, 1.62rem);
+      font-weight: 400;
+      line-height: 1.22;
+      color: var(--maroon);
+    }
+
+    body.lang-ml .card-invited-text {
+      font-size: clamp(0.92rem, 3.6vw, 1.1rem);
+    }
+
+    /* Layer 3 (z-index: 4): Envelope Front Pocket (Always in front of the card base) */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      border-radius: 10px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-pocket svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Layer 4 (z-index: 6 closed -> z-index: 1 once opened past 90deg): 3D Hinged Top Flap */
+    #envelopeFlap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      z-index: 6;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.68s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+
+    #openingCover.stage-2 #envelopeFlap {
+      transform: rotateX(180deg);
+    }
+
+    #openingCover.flap-behind #envelopeFlap {
+      z-index: 1;
+    }
+
+    .flap-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flap-face svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .flap-back {
+      transform: rotateX(180deg);
+    }
+
+    /* Layer 5 (z-index: 8): Sculpted 3D Antique Gold & Maroon Wax Seal Centered at Flap Tip */
+    .seal-anchor {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 8;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #openingCover.stage-1 .seal-halo {
+      animation: none;
+      transform: scale(1.36);
+      opacity: 1;
+      border-color: rgba(255, 236, 162, 0.96);
+      box-shadow: 0 0 36px rgba(212, 175, 55, 0.9);
+      transition: transform 0.36s ease, opacity 0.36s ease, box-shadow 0.36s ease;
+    }
+
+    #openingCover.stage-1 .seal-anchor.seal-lifting {
+      opacity: 0;
+      transform: translate(-50%, -72%) rotate(16deg) scale(0.7);
+      pointer-events: none;
+    }
+
+    .seal-halo {
+      position: absolute;
+      inset: -7px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.4);
+      pointer-events: none;
+      animation: haloBreath 2.8s ease-in-out infinite;
+    }
+
+    @keyframes haloBreath {
+      0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.52;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 0.96;
+      }
+    }
+
+    #openSealBtn {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      filter: drop-shadow(0 10px 18px rgba(42, 6, 14, 0.48));
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    }
+
+    #openSealBtn:hover {
+      transform: scale(1.05);
+      filter: drop-shadow(0 12px 22px rgba(42, 6, 14, 0.56));
+    }
+
+    #openSealBtn:active,
+    #openSealBtn.is-pressing {
+      transform: scale(0.88);
+      filter: drop-shadow(0 5px 10px rgba(42, 6, 14, 0.36));
+    }
+
+    .wax-seal-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Tap Prompt Pill Below Envelope */
+    .cover-tap-pill {
+      position: relative;
+      z-index: 10;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background-color: rgba(255, 253, 249, 0.96);
+      border: 1.25px solid var(--gold-royal);
+      color: var(--maroon);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(74, 14, 26, 0.14);
+      cursor: pointer;
+      animation: pillPulse 2.4s ease-in-out infinite;
+      transition: opacity 0.4s ease, transform 0.45s ease;
+    }
+
+    #openingCover.stage-1 .cover-tap-pill {
+      animation: none;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+    }
+
+    @keyframes pillPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* Golden Dust & Petal Swirl Burst Layer */
+    .sparkle-burst-layer {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      z-index: 1020;
+      pointer-events: none;
+    }
+
+    .gold-sparkle {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 999px;
+      background: radial-gradient(circle, #fff8dc 0%, #f1d179 45%, #c9a24d 100%);
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.85);
+      opacity: 0;
+      animation: sparkleFly 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sparkleFly {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.35);
+      }
+      65% {
+        opacity: 0.95;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15);
+      }
+    }
+
+    .seal-burst-petal {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 75% 25% 75% 25% / 75% 25% 75% 25%;
+      opacity: 0;
+      box-shadow: 0 2px 6px rgba(107, 29, 42, 0.14);
+      animation: petalSwirlOut 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes petalSwirlOut {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+      }
+      20% {
+        opacity: 0.92;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.1) rotate(var(--rot));
+      }
+    }
+
+    /* =========================================================================
+       4. SHARED SECTION HEADINGS & ORNAMENTAL DIVIDERS
+       ========================================================================= */
+    .section-wrap {
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      margin: 0;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-muted);
+    }
+
+    .section-script-title {
+      margin: 8px 0 0;
+      font-family: 'Great Vibes', Georgia, cursive;
+      font-size: clamp(2.15rem, 9vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.22;
+      color: var(--maroon);
+    }
+
+    body.lang-ml .section-script-title {
+      font-size: clamp(1.45rem, 6.2vw, 1.85rem);
+      margin-top: 10px;
+    }
+
+    .section-subtitle {
+      margin: 10px auto 0;
+      max-width: 360px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17px;
+      font-style: italic;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px auto;
+      width: 100%;
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: '';
+      height: 1px;
+      width: 64px;
+      background: linear-gradient(90deg, transparent, var(--gold-royal), transparent);
+    }
+
+    .ornament-divider span {
+      color: var(--gold-royal);
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    /* =========================================================================
+       5. HERO SECTION (#heroSection)
+       ========================================================================= */
+    #heroSection {
+      min-height: 82dvh;
+      padding: max(68px, calc(env(safe-area-inset-top) + 56px)) 18px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.1) 0%, rgba(250, 244, 236, 0) 68%);
+    }
+
+    .hero-frame-outer {
+      width: 100%;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--gold-royal);
+      border-radius: 20px;
+      padding: 8px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-frame-inner {
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 36px 20px 30px;
+      text-align: center;
+      position: relative;
+      background: linear-gradient(180deg, #fffdf9 0%, #fffaf2 100%);
+    }
+
+    .hero-corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--gold-muted);
+      border-style: solid;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    .hero-corner-tl { top: 10px; left: 10px; border-width: 1.25px 0 0 1.25px; border-top-left-radius: 4px; }
+    .hero-corner-tr { top: 10px; right: 10px; border-width: 1.25px 1.25px 0 0; border-top-right-radius: 4px; }
+    .hero-corner-bl { bottom: 10px; left: 10px; border-width: 0 0 1.25px 1.25px; border-bottom-left-radius: 4px; }
+    .hero-corner-br { bottom: 10px; right: 10px; border-width: 0 1.25px 1.25px 0; border-bottom-right-radius: 4px; }
+
+    .hero-invocation {
+      margin: 0 0 20px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--maroon);
+    }
+
+    .hero-monogram-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 auto 20px;
+    }
+
+    .hero-monogram-line {
+      height: 1px;
+      width: 54px;
+      background: linear-gradient(90deg, transparent, var(--gold-royal));
+    }
+
+    .hero-monogram-line.right {
+      background: linear-gradient(90deg, var(--gold-royal), transparent);
+    }
+
+    .hero-monogram-badge {
+      width: 62px;
+      height: 62px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-royal);
+      background-color: var(--bg-parchment);
+      box-shadow: inset 0 0 0 3px var(--bg-card), inset 0 0 0 4px rgba(197, 160, 89, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--maroon);
+      flex-shrink: 0;
+    }
+
+    .hero-eyebrow {
+      margin: 0;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold-muted);
+    }
+
+    .hero-together {
+      margin: 8px 0 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17.5px;
+      font-style: italic;
+      color: var(--ink-secondary);
+    }
+
+    .hero-names-block {
+      margin: 18px 0 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-name {
+      margin: 0;
+      font-family: 'Great Vibes', Georgia, cursive;
+      font-size: clamp(2.45rem, 11vw, 3.25rem);
+      font-weight: 400;
+      line-height: 1.18;
+      color: var(--maroon);
+      max-width: 100%;
+    }
+
+    body.lang-ml .hero-name {
+      font-size: clamp(1.65rem, 7.2vw, 2.2rem);
+      line-height: 1.4;
+    }
+
+    .hero-amp {
+      margin: 2px 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--gold-muted);
+      line-height: 1;
+    }
+
+    .hero-date-loc {
+      margin: 6px 0 0;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ink-primary);
+      line-height: 1.6;
+    }
+
+    .hero-scroll-cue {
+      display: inline-block;
+      margin-top: 26px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 15.5px;
+      font-style: italic;
+      color: var(--ink-secondary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: color 0.2s ease;
+    }
+
+    .hero-scroll-cue:hover {
+      color: var(--maroon);
+    }
+
+    /* Stage 4: Staggered Hero Card Element Entrances */
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s ease, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.hero-revealed .hero-stagger {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.hero-revealed .hero-stagger-1 { transition-delay: 0.05s; }
+    body.hero-revealed .hero-stagger-2 { transition-delay: 0.22s; }
+    body.hero-revealed .hero-stagger-3 { transition-delay: 0.42s; }
+    body.hero-revealed .hero-stagger-4 { transition-delay: 0.62s; }
+    body.hero-revealed .hero-stagger-5 { transition-delay: 0.80s; }
+
+    /* =========================================================================
+       6. FAMILY LINEAGE SECTION (#familySection)
+       ========================================================================= */
+    .lineage-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .lineage-card {
+      background-color: var(--bg-card);
+      border: 1.25px solid var(--gold-soft);
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .lineage-role {
+      margin: 0;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-muted);
+    }
+
+    .lineage-name {
+      margin: 8px 0 4px;
+      font-family: 'Great Vibes', Georgia, cursive;
+      font-size: clamp(2.15rem, 9.2vw, 2.7rem);
+      font-weight: 400;
+      line-height: 1.22;
+      color: var(--maroon);
+    }
+
+    body.lang-ml .lineage-name {
+      font-size: clamp(1.45rem, 6.2vw, 1.85rem);
+      margin: 10px 0 6px;
+    }
+
+    .lineage-residence {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .dashed-gold-hr {
+      border: 0;
+      border-top: 1px dashed rgba(197, 160, 89, 0.45);
+      margin: 16px auto;
+      width: 100%;
+    }
+
+    .lineage-gen-label {
+      margin: 0 0 4px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-muted);
+    }
+
+    .lineage-gen-names {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--ink-primary);
+    }
+
+    /* =========================================================================
+       7. BRIDE & GROOM PORTRAIT SECTION (#couplePortraitSection)
+       ========================================================================= */
+    .portrait-mat-outer {
+      width: 100%;
+      max-width: 340px;
+      margin: 24px auto 0;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--gold-royal);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .mat-diamond {
+      position: absolute;
+      font-size: 9px;
+      line-height: 1;
+      color: var(--gold-royal);
+      pointer-events: none;
+    }
+    .mat-diamond-tl { top: 4px; left: 6px; }
+    .mat-diamond-tr { top: 4px; right: 6px; }
+    .mat-diamond-bl { bottom: 4px; left: 6px; }
+    .mat-diamond-br { bottom: 4px; right: 6px; }
+
+    .portrait-mat-inner {
+      border: 1px solid rgba(197, 160, 89, 0.55);
+      border-radius: 12px;
+      padding: 6px;
+      background-color: var(--bg-parchment);
+    }
+
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      background: radial-gradient(circle at center, #fffdf9 0%, #f7ebdc 100%);
+    }
+
+    #coupleImg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .portrait-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 36px rgba(90, 20, 33, 0.14);
+      border-radius: 8px;
+    }
+
+    .portrait-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at center, #fffdf9 0%, #f8efe3 100%);
+    }
+
+    .portrait-fallback.is-visible {
+      display: flex;
+    }
+
+    .portrait-fallback-ring {
+      width: 86px;
+      height: 86px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-royal);
+      background-color: var(--bg-card);
+      box-shadow: inset 0 0 0 4px var(--bg-parchment), 0 6px 16px rgba(90, 20, 33, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--maroon);
+    }
+
+    .portrait-fallback-text {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 16px;
+      font-style: italic;
+      color: var(--ink-secondary);
+    }
+
+    .portrait-caption-names {
+      margin: 18px 0 4px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--maroon);
+    }
+
+    .portrait-caption-sub {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17px;
+      font-style: italic;
+      color: var(--ink-secondary);
+    }
+
+    /* =========================================================================
+       8. 3D DATE REVEAL VIDEO SECTION (#dateRevealSection)
+       ========================================================================= */
+    .date-video-shell {
+      width: min(90vw, 400px);
+      max-width: 100%;
+      margin: 24px auto 0;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      border: 1.5px solid var(--gold-royal);
+      overflow: hidden;
+      background-color: #2b0f14;
+      box-shadow: 0 16px 38px rgba(90, 20, 33, 0.18);
+      cursor: pointer;
+      position: relative;
+    }
+
+    #dateRevealVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-replay-caption {
+      margin: 12px 0 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--ink-secondary);
+    }
+
+    /* =========================================================================
+       9. WEDDING DETAILS CARD (#detailsSection)
+       ========================================================================= */
+    .details-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--gold-royal);
+      border-radius: 18px;
+      padding: 30px 22px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      position: relative;
+    }
+
+    .detail-group {
+      padding: 4px 0;
+    }
+
+    .detail-label {
+      margin: 0;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-muted);
+    }
+
+    .detail-value {
+      margin: 6px 0 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--maroon);
+    }
+
+    .detail-value-ink {
+      color: var(--ink-primary);
+    }
+
+    .details-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-maroon {
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+      border: 1.5px solid var(--gold-royal);
+      color: #fffcf7;
+      box-shadow: 0 8px 20px rgba(90, 20, 33, 0.22);
+    }
+
+    .btn-maroon:hover {
+      box-shadow: 0 10px 24px rgba(90, 20, 33, 0.3);
+    }
+
+    .btn-cream-gold {
+      background-color: var(--bg-parchment);
+      border: 1.5px solid var(--gold-royal);
+      color: var(--maroon);
+      box-shadow: 0 4px 12px rgba(90, 20, 33, 0.06);
+    }
+
+    .btn-cream-gold:hover {
+      background-color: #fbf0e4;
+    }
+
+    /* =========================================================================
+       10. LIVE HANGING GOLDEN LANTERNS COUNTDOWN (#countdownSection)
+       ========================================================================= */
+    .lantern-stage {
+      margin-top: 26px;
+      padding-top: 2px;
+      position: relative;
+    }
+
+    .lantern-rail {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.2), var(--gold-royal) 20%, #f1d98a 50%, var(--gold-royal) 80%, rgba(212, 175, 55, 0.2));
+      box-shadow: 0 2px 8px rgba(197, 160, 89, 0.35);
+    }
+
+    .lantern-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+
+    .lantern-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: lanternSway 4.8s ease-in-out infinite;
+    }
+
+    .lantern-column:nth-child(2) {
+      animation-delay: -1.1s;
+    }
+
+    .lantern-column:nth-child(3) {
+      animation-delay: -2.3s;
+    }
+
+    .lantern-column:nth-child(4) {
+      animation-delay: -3.4s;
+    }
+
+    @keyframes lanternSway {
+      0%, 100% {
+        transform: rotate(-1.8deg);
+      }
+      50% {
+        transform: rotate(1.8deg);
+      }
+    }
+
+    .lantern-string {
+      width: 1.5px;
+      height: 22px;
+      background: linear-gradient(180deg, var(--gold-royal), var(--gold-muted));
+    }
+
+    .lantern-column:nth-child(2) .lantern-string,
+    .lantern-column:nth-child(3) .lantern-string {
+      height: 30px;
+    }
+
+    .lantern-cap {
+      width: 34px;
+      height: 8px;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(90deg, #9d7826, #e8cc6f, #9d7826);
+      box-shadow: 0 2px 4px rgba(90, 20, 33, 0.16);
+    }
+
+    .lantern-body {
+      width: 100%;
+      min-height: 86px;
+      border-radius: 16px 16px 20px 20px;
+      border: 1.5px solid var(--gold-royal);
+      background: radial-gradient(circle at 50% 35%, #fffef9 0%, #fdf2d6 65%, #f3dca4 100%);
+      box-shadow: 0 10px 22px rgba(212, 175, 55, 0.22), inset 0 0 14px rgba(255, 250, 232, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 4px;
+      position: relative;
+    }
+
+    .lantern-num {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.25rem, 5.2vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--maroon);
+    }
+
+    .lantern-label {
+      margin-top: 5px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    body.lang-ml .lantern-label {
+      font-size: 10px;
+      letter-spacing: 0;
+    }
+
+    .lantern-base {
+      width: 22px;
+      height: 5px;
+      border-radius: 0 0 4px 4px;
+      background: linear-gradient(90deg, #9d7826, #e8cc6f, #9d7826);
+    }
+
+    .lantern-tassel {
+      width: 2px;
+      height: 12px;
+      background: linear-gradient(180deg, var(--maroon), var(--gold-royal));
+      border-radius: 0 0 2px 2px;
+    }
+
+    /* =========================================================================
+       11. CLOSING PRAYER CARD & ROYAL MAROON FOOTER
+       ========================================================================= */
+    .prayer-wrap {
+      padding: 16px 20px 36px;
+    }
+
+    .prayer-card {
+      background-color: var(--bg-card);
+      border: 1.25px solid var(--gold-soft);
+      border-radius: 18px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .prayer-icon {
+      font-size: 14px;
+      color: var(--gold-royal);
+      margin-bottom: 10px;
+    }
+
+    .prayer-text {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--ink-primary);
+    }
+
+    .prayer-signoff {
+      margin: 14px 0 0;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--maroon);
+    }
+
+    .royal-footer {
+      background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-deep) 60%, var(--maroon-dark) 100%);
+      border-top: 2px solid var(--gold-royal);
+      padding: 36px 20px max(40px, env(safe-area-inset-bottom));
+      text-align: center;
+      color: #fffcf7;
+    }
+
+    .footer-monogram {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-royal);
+      background-color: rgba(255, 253, 249, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #f3dc94;
+    }
+
+    .footer-couple {
+      margin: 0;
+      font-family: 'Great Vibes', Georgia, cursive;
+      font-size: clamp(1.95rem, 8.2vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.25;
+      color: #fffaf0;
+    }
+
+    body.lang-ml .footer-couple {
+      font-size: clamp(1.35rem, 5.6vw, 1.7rem);
+    }
+
+    .footer-date-city {
+      margin: 10px 0 0;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: #f3dc94;
+      opacity: 0.92;
+    }
+  </style>
+</head>
+
+<body class="cover-locked">
+
+  <!-- 1A. CONTINUOUS FLOWING FLOWER PETALS CANVAS (START TO END) -->
+  <canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+  <!-- 1B. FLOATING CONTROLS (LANGUAGE TOGGLE & COVER REPLAY) -->
+  <button id="langToggleBtn" type="button" class="floating-pill" aria-label="Switch language">
+    ✦ മലയാളം
+  </button>
+
+  <button id="coverReplayBtn" type="button" class="floating-pill i18n-text" data-i18n="coverBtn" aria-label="Replay invitation cover">
+    Cover
+  </button>
+
+  <!-- 1C. CREATIVE 3D ROYAL SILK & GOLD-FOIL ENVELOPE COVER -->
+  <div id="openingCover" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
+
+    <!-- Subtle Corner Filigree Ornaments on Ivory Parchment Backdrop -->
+    <svg class="cover-filigree cover-filigree-tl" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M6 94V22C6 13.2 13.2 6 22 6H94" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M16 84V26C16 20.5 20.5 16 26 16H84" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 3"/>
+      <path d="M22 22C34 22 40 28 40 40C28 40 22 34 22 22Z" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="22" cy="22" r="2.5" fill="currentColor"/>
+      <circle cx="48" cy="16" r="1.6" fill="currentColor"/>
+      <circle cx="16" cy="48" r="1.6" fill="currentColor"/>
+    </svg>
+    <svg class="cover-filigree cover-filigree-tr" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M6 94V22C6 13.2 13.2 6 22 6H94" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M16 84V26C16 20.5 20.5 16 26 16H84" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 3"/>
+      <path d="M22 22C34 22 40 28 40 40C28 40 22 34 22 22Z" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="22" cy="22" r="2.5" fill="currentColor"/>
+      <circle cx="48" cy="16" r="1.6" fill="currentColor"/>
+      <circle cx="16" cy="48" r="1.6" fill="currentColor"/>
+    </svg>
+    <svg class="cover-filigree cover-filigree-bl" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M6 94V22C6 13.2 13.2 6 22 6H94" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M16 84V26C16 20.5 20.5 16 26 16H84" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 3"/>
+      <path d="M22 22C34 22 40 28 40 40C28 40 22 34 22 22Z" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="22" cy="22" r="2.5" fill="currentColor"/>
+      <circle cx="48" cy="16" r="1.6" fill="currentColor"/>
+      <circle cx="16" cy="48" r="1.6" fill="currentColor"/>
+    </svg>
+    <svg class="cover-filigree cover-filigree-br" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M6 94V22C6 13.2 13.2 6 22 6H94" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M16 84V26C16 20.5 20.5 16 26 16H84" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 3"/>
+      <path d="M22 22C34 22 40 28 40 40C28 40 22 34 22 22Z" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="22" cy="22" r="2.5" fill="currentColor"/>
+      <circle cx="48" cy="16" r="1.6" fill="currentColor"/>
+      <circle cx="16" cy="48" r="1.6" fill="currentColor"/>
+    </svg>
+
+    <!-- Minimalist Top Cover Emblem ("WEDDING INVITATION" ONLY) -->
+    <div id="coverHeaderEmblem" class="cover-header-emblem" role="button" tabindex="0" aria-label="Tap to open wedding invitation">
+      <div class="cover-mini-divider" aria-hidden="true">
+        <span>✦</span>
+      </div>
+      <p class="cover-title-only i18n-text" data-i18n="heroEyebrow">
+        WEDDING INVITATION
+      </p>
+      <div class="cover-mini-divider" aria-hidden="true">
+        <span>✦</span>
+      </div>
+    </div>
+
+    <!-- 3D Royal Maroon & Antique Gold Luxury Envelope -->
+    <div id="envelopeStage" class="envelope-perspective">
+      <div class="envelope-assembly">
+        <!-- Golden Ambient Glow Blooming Behind Envelope & Rising Card -->
+        <div class="envelope-glow" aria-hidden="true"></div>
+
+        <!-- Layer 1 (z-index: 1): Envelope Back Interior -->
+        <div class="envelope-back" aria-hidden="true"></div>
+
+        <!-- Layer 2 (z-index: 2): Hidden Ivory & Gold-Foil Mini Invitation Card -->
+        <div id="envelopeCard" aria-hidden="true">
+          <div class="envelope-card-inner">
+            <svg class="card-lotus-svg" viewBox="0 0 64 32" fill="none">
+              <path d="M32 4C36 12 36 20 32 28C28 20 28 12 32 4Z" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M32 26C24 22 18 16 14 10C22 12 27 17 32 26Z" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M32 26C40 22 46 16 50 10C42 12 37 17 32 26Z" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M6 27H58" stroke="currentColor" stroke-width="0.9" opacity="0.65"/>
+            </svg>
+            <div class="card-mini-monogram">P &amp; K</div>
+            <p class="card-invited-text i18n-script" data-i18n="cardInvited">
+              You Are Cordially Invited
+            </p>
+          </div>
+        </div>
+
+        <!-- Layer 3 (z-index: 4): Envelope Front Pocket (Left, Right, Bottom Folds + Kasavu Gold Trim) -->
+        <div class="envelope-pocket" aria-hidden="true">
+          <svg viewBox="0 0 350 225" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="pocketLeftGrad" x1="0%" y1="0%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#6b1624"/>
+                <stop offset="100%" stop-color="#56101c"/>
+              </linearGradient>
+              <linearGradient id="pocketRightGrad" x1="100%" y1="0%" x2="0%" y2="50%">
+                <stop offset="0%" stop-color="#621421"/>
+                <stop offset="100%" stop-color="#4e0e19"/>
+              </linearGradient>
+              <linearGradient id="pocketBottomGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#761a29"/>
+                <stop offset="58%" stop-color="#631422"/>
+                <stop offset="100%" stop-color="#520f1b"/>
+              </linearGradient>
+              <linearGradient id="goldFoilStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#b88c32"/>
+                <stop offset="28%" stop-color="#f1d98a"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="75%" stop-color="#f4df9e"/>
+                <stop offset="100%" stop-color="#a87d28"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Left & Right Folded Silk Triangles -->
+            <polygon points="0,0 179,116 0,225" fill="url(#pocketLeftGrad)"/>
+            <polygon points="350,0 171,116 350,225" fill="url(#pocketRightGrad)"/>
+
+            <!-- Subtle Inner Fold Shadow Under Bottom Fold -->
+            <polygon points="0,225 175,98 350,225" fill="rgba(34, 5, 11, 0.36)"/>
+
+            <!-- Bottom Diagonal Pocket Fold -->
+            <polygon points="0,225 175,105 350,225" fill="url(#pocketBottomGrad)"/>
+
+            <!-- Fine Antique-Gold Foil Edge Trim Lines -->
+            <polyline points="1,1 175,115 349,1" fill="none" stroke="url(#goldFoilStroke)" stroke-width="1.15" opacity="0.6"/>
+            <polyline points="1,224 175,106 349,224" fill="none" stroke="url(#goldFoilStroke)" stroke-width="1.5" opacity="0.92"/>
+            <polyline points="12,224 175,114 338,224" fill="none" stroke="url(#goldFoilStroke)" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.65"/>
+
+            <!-- Delicate Kerala Kasavu Woven Gold Strip Along Bottom Edge -->
+            <rect x="0" y="211" width="350" height="3.2" fill="url(#goldFoilStroke)" opacity="0.9"/>
+            <rect x="0" y="216.5" width="350" height="1.5" fill="url(#goldFoilStroke)" opacity="0.65"/>
+            <rect x="0" y="220" width="350" height="2" fill="url(#goldFoilStroke)" opacity="0.88"/>
+          </svg>
+        </div>
+
+        <!-- Layer 4 (z-index: 6 -> 1): 3D Hinged Top Triangular Flap -->
+        <div id="envelopeFlap" aria-hidden="true">
+          <!-- Front Face (Royal Maroon Silk with Gold-Foil V-Border) -->
+          <div class="flap-face flap-front">
+            <svg viewBox="0 0 350 132" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="flapFrontGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#7a1b2b"/>
+                  <stop offset="58%" stop-color="#681523"/>
+                  <stop offset="100%" stop-color="#5a111e"/>
+                </linearGradient>
+                <linearGradient id="flapGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f3dc94"/>
+                  <stop offset="50%" stop-color="#d4af37"/>
+                  <stop offset="100%" stop-color="#a87e28"/>
+                </linearGradient>
+              </defs>
+              <!-- Soft Shadow Underneath Closed Flap Tip -->
+              <polygon points="0,0 350,0 175,130" fill="rgba(28, 4, 9, 0.36)"/>
+              <!-- Main Triangular Flap -->
+              <polygon points="0,0 350,0 175,123" fill="url(#flapFrontGrad)"/>
+              <!-- Crisp Antique-Gold Foil V-Border -->
+              <polyline points="2,1 175,121 348,1" fill="none" stroke="url(#flapGoldGrad)" stroke-width="2"/>
+              <polyline points="16,4 175,112 334,4" fill="none" stroke="url(#flapGoldGrad)" stroke-width="0.85" stroke-dasharray="3 3" opacity="0.78"/>
+              <!-- Delicate Corner Lotus Filigree -->
+              <path d="M34 11 C46 11 54 17 60 26 C48 24 40 19 34 11 Z" stroke="#f3dc94" stroke-width="0.9" fill="none" opacity="0.55"/>
+              <path d="M316 11 C304 11 296 17 290 26 C302 24 310 19 316 11 Z" stroke="#f3dc94" stroke-width="0.9" fill="none" opacity="0.55"/>
+            </svg>
+          </div>
+
+          <!-- Back Face (Shimmering Antique-Gold Silk Lining — Tip Points UPWARD When Opened) -->
+          <div class="flap-face flap-back">
+            <svg viewBox="0 0 350 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="goldSilkLining" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#c59b27"/>
+                  <stop offset="50%" stop-color="#f2da8d"/>
+                  <stop offset="100%" stop-color="#e5c467"/>
+                </linearGradient>
+              </defs>
+              <polygon points="0,120 350,120 175,0" fill="url(#goldSilkLining)"/>
+              <polyline points="2,119 175,2 348,119" fill="none" stroke="#8f681c" stroke-width="1.2" opacity="0.55"/>
+              <polyline points="14,116 175,12 336,116" fill="none" stroke="#fff7dc" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.78"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Layer 5 (z-index: 8): Sculpted 3D Antique Gold & Maroon Wax Seal Centered at Flap Tip -->
+        <div id="sealAnchor" class="seal-anchor">
+          <div class="seal-halo" aria-hidden="true"></div>
+          <button id="openSealBtn" type="button" aria-label="Tap seal to open wedding invitation">
+            <svg class="wax-seal-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="waxBodyGrad" cx="34%" cy="30%" r="72%">
+                  <stop offset="0%" stop-color="#f7e3a1"/>
+                  <stop offset="32%" stop-color="#d4af37"/>
+                  <stop offset="68%" stop-color="#a87e28"/>
+                  <stop offset="100%" stop-color="#7a5716"/>
+                </radialGradient>
+                <radialGradient id="waxInnerMaroon" cx="38%" cy="32%" r="70%">
+                  <stop offset="0%" stop-color="#9c2f42"/>
+                  <stop offset="55%" stop-color="#6b1d2a"/>
+                  <stop offset="100%" stop-color="#450c17"/>
+                </radialGradient>
+                <linearGradient id="goldRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff4c4"/>
+                  <stop offset="50%" stop-color="#e4c265"/>
+                  <stop offset="100%" stop-color="#b5892d"/>
+                </linearGradient>
+              </defs>
+              <!-- Scalloped Organic Antique Gold Outer Wax Rim -->
+              <path d="M60 4 C66 4 70 8 75 7 C81 6 86 10 90 14 C95 18 102 20 105 26 C108 32 108 38 112 43 C116 49 117 55 115 61 C114 67 115 73 111 79 C108 85 104 90 100 96 C96 101 90 105 84 108 C78 111 72 114 66 115 C60 116 54 115 48 113 C42 111 36 111 30 107 C24 103 20 98 16 92 C12 87 7 82 6 75 C5 68 4 62 5 55 C6 49 6 42 10 36 C13 30 17 24 22 19 C27 14 33 10 39 8 C46 6 53 4 60 4 Z"
+                    fill="url(#waxBodyGrad)" stroke="#fff2bf" stroke-width="1.4"/>
+              <!-- Deep Royal Maroon Recessed Seal Medallion -->
+              <circle cx="60" cy="60" r="41" fill="url(#waxInnerMaroon)" stroke="url(#goldRimGrad)" stroke-width="1.8"/>
+              <circle cx="60" cy="60" r="35.5" fill="none" stroke="#f7e3a1" stroke-width="0.85" stroke-dasharray="2.5 3" opacity="0.78"/>
+              <!-- Embossed P & K Monogram -->
+              <text x="60" y="66" text-anchor="middle" fill="url(#goldRimGrad)"
+                    font-family="Cinzel, Georgia, serif" font-size="21" font-weight="700" letter-spacing="1.5">
+                P &amp; K
+              </text>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean Tap Prompt Pill Below Envelope -->
+    <button id="coverTapPill" type="button" class="cover-tap-pill i18n-eyebrow" data-i18n="tapSealCue">
+      ✦ TAP SEAL TO OPEN ✦
+    </button>
+
+    <!-- Golden Dust & Petal Swirl Burst Container -->
+    <div id="sparkleBurstLayer" class="sparkle-burst-layer" aria-hidden="true"></div>
+  </div>
+
+  <main class="invite-shell">
+
+    <!-- 2. HERO CARD SECTION -->
+    <section id="heroSection" aria-label="Wedding Invitation Hero">
+      <div class="hero-frame-outer">
+        <div class="hero-frame-inner">
+          <span class="hero-corner hero-corner-tl" aria-hidden="true"></span>
+          <span class="hero-corner hero-corner-tr" aria-hidden="true"></span>
+          <span class="hero-corner hero-corner-bl" aria-hidden="true"></span>
+          <span class="hero-corner hero-corner-br" aria-hidden="true"></span>
+
+          <p class="hero-invocation i18n-text hero-stagger hero-stagger-1" data-i18n="invocation">
+            || Shree Ganeshaya Namah ||
+          </p>
+
+          <div class="hero-monogram-row hero-stagger hero-stagger-2" aria-hidden="true">
+            <span class="hero-monogram-line"></span>
+            <div class="hero-monogram-badge">P &amp; K</div>
+            <span class="hero-monogram-line right"></span>
+          </div>
+
+          <div class="hero-stagger hero-stagger-3">
+            <p class="hero-eyebrow i18n-eyebrow" data-i18n="heroEyebrow">
+              WEDDING INVITATION
+            </p>
+            <p class="hero-together i18n-text" data-i18n="heroTogether">
+              Together with their families
+            </p>
+
+            <div class="hero-names-block">
+              <h1 class="hero-name i18n-script" data-i18n="brideName">Prathibha Das</h1>
+              <span class="hero-amp" aria-hidden="true">&amp;</span>
+              <h1 class="hero-name i18n-script" data-i18n="groomName">Krishnakumar</h1>
+            </div>
+          </div>
+
+          <div class="hero-stagger hero-stagger-4">
+            <div class="ornament-divider" aria-hidden="true">
+              <span>✦</span>
+            </div>
+
+            <p class="hero-date-loc i18n-text" data-i18n="heroDateCity">
+              Wednesday, 19 May 2027 &nbsp;•&nbsp; Palakkad
+            </p>
+          </div>
+
+          <a href="#familySection" class="hero-scroll-cue i18n-text hero-stagger hero-stagger-5" data-i18n="scrollCue">
+            Scroll to view details ↓
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FAMILY LINEAGE SECTION -->
+    <section id="familySection" class="section-wrap" aria-label="Family Lineage">
+      <p class="section-eyebrow i18n-eyebrow" data-i18n="familyEyebrow">WITH THE BLESSINGS OF OUR FAMILIES</p>
+      <h2 class="section-script-title i18n-script" data-i18n="familyTitle">Two Families, One Celebration</h2>
+      <p class="section-subtitle i18n-text" data-i18n="familySubtitle">
+        Honoring the cherished heritage and generations that unite us.
+      </p>
+
+      <div class="lineage-stack">
+
+        <!-- Card 1: THE BRIDE -->
+        <article class="lineage-card">
+          <p class="lineage-role i18n-eyebrow" data-i18n="brideRole">THE BRIDE</p>
+          <h3 class="lineage-name i18n-script" data-i18n="brideName">Prathibha Das</h3>
+          <p class="lineage-residence i18n-text" data-i18n="brideResidence">Jayavilas</p>
+
+          <hr class="dashed-gold-hr" />
+
+          <p class="lineage-gen-label i18n-eyebrow" data-i18n="daughterOf">DAUGHTER OF</p>
+          <p class="lineage-gen-names i18n-text" data-i18n="brideParents">
+            Sri. Kesavadas M. &amp; Smt. Preethi Kesavadas
+          </p>
+
+          <hr class="dashed-gold-hr" />
+
+          <p class="lineage-gen-label i18n-eyebrow" data-i18n="granddaughterOf">GRANDDAUGHTER OF</p>
+          <p class="lineage-gen-names i18n-text" data-i18n="brideGrandparents">
+            Late Smt. Manikkath Jayadevi Amma &amp; Late Sri. Nambrath Ramachandran Nair
+          </p>
+
+          <hr class="dashed-gold-hr" />
+
+          <p class="lineage-gen-label i18n-eyebrow" data-i18n="thirdGenOf">THIRD GENERATION OF</p>
+          <p class="lineage-gen-names i18n-text" data-i18n="brideThirdGen">
+            Gouriyamma &amp; Late Narayanan Nair<br />Preethi Nivas, Keralassery
+          </p>
+        </article>
+
+        <!-- Card 2: THE GROOM -->
+        <article class="lineage-card">
+          <p class="lineage-role i18n-eyebrow" data-i18n="groomRole">THE GROOM</p>
+          <h3 class="lineage-name i18n-script" data-i18n="groomName">Krishnakumar</h3>
+          <p class="lineage-residence i18n-text" data-i18n="groomResidence">Krishnarjun Nivas, Chelakkara</p>
+
+          <hr class="dashed-gold-hr" />
+
+          <p class="lineage-gen-label i18n-eyebrow" data-i18n="sonOf">SON OF</p>
+          <p class="lineage-gen-names i18n-text" data-i18n="groomParents">
+            Late Sri. Narayanankutty M &amp; Smt. Binu Narayanankutty
+          </p>
+
+          <hr class="dashed-gold-hr" />
+
+          <p class="lineage-gen-label i18n-eyebrow" data-i18n="grandsonOf">GRANDSON OF</p>
+          <p class="lineage-gen-names i18n-text" data-i18n="groomGrandparents">
+            Late Poonkavanath Narayanan Nair &amp; Late Moothedath Sarojini Amma
+          </p>
+
+          <hr class="dashed-gold-hr" />
+
+          <p class="lineage-gen-label i18n-eyebrow" data-i18n="thirdGenOf">THIRD GENERATION OF</p>
+          <p class="lineage-gen-names i18n-text" data-i18n="groomThirdGen">
+            Late Konnottu Viswanathan Pillai &amp; Thiruthiyil Anandavally
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. BRIDE & GROOM PORTRAIT SECTION (couple.png) -->
+    <section id="couplePortraitSection" class="section-wrap" aria-label="Bride and Groom Portrait">
+      <p class="section-eyebrow i18n-eyebrow" data-i18n="portraitEyebrow">THE BRIDE &amp; GROOM</p>
+      <h2 class="section-script-title i18n-script" data-i18n="portraitTitle">Two Hearts, One Journey</h2>
+
+      <div class="portrait-mat-outer">
+        <span class="mat-diamond mat-diamond-tl" aria-hidden="true">✦</span>
+        <span class="mat-diamond mat-diamond-tr" aria-hidden="true">✦</span>
+        <span class="mat-diamond mat-diamond-bl" aria-hidden="true">✦</span>
+        <span class="mat-diamond mat-diamond-br" aria-hidden="true">✦</span>
+
+        <div class="portrait-mat-inner">
+          <div class="portrait-frame">
+            <img id="coupleImg" src="couple.png" alt="Prathibha Das and Krishnakumar" />
+            <div class="portrait-vignette" aria-hidden="true"></div>
+            <div id="portraitFallback" class="portrait-fallback" aria-hidden="true">
+              <div class="portrait-fallback-ring">P &amp; K</div>
+              <p class="portrait-fallback-text i18n-text" data-i18n="coupleNamesInline">
+                Prathibha Das &amp; Krishnakumar
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="portrait-caption-names i18n-text" data-i18n="coupleNamesInline">
+        Prathibha Das &amp; Krishnakumar
+      </p>
+      <p class="portrait-caption-sub i18n-text" data-i18n="portraitSubtitle">
+        Two families, one celebration of love
+      </p>
+    </section>
+
+    <!-- 5. 3D DATE REVEAL VIDEO SECTION (date_reveal.mp4) -->
+    <section id="dateRevealSection" class="section-wrap" aria-label="3D Wedding Date Reveal">
+      <p class="section-eyebrow i18n-eyebrow" data-i18n="revealEyebrow">SAVE THE DATE</p>
+      <h2 class="section-script-title i18n-script" data-i18n="revealTitle">The Wedding Day</h2>
+
+      <div id="dateVideoShell" class="date-video-shell" role="button" tabindex="0" aria-label="Tap video to replay date reveal">
+        <video
+          id="dateRevealVideo"
+          src="date_reveal.mp4"
+          muted
+          playsinline
+          preload="auto">
+        </video>
+      </div>
+
+      <p class="video-replay-caption i18n-text" data-i18n="tapToReplay">
+        Tap video to replay
+      </p>
+    </section>
+
+    <!-- 6. WEDDING DETAILS CARD -->
+    <section id="detailsSection" class="section-wrap" aria-label="Wedding Details">
+      <div class="details-card">
+        <div class="detail-group">
+          <p class="detail-label i18n-eyebrow" data-i18n="dateLabel">DATE</p>
+          <p class="detail-value i18n-text" data-i18n="dateValue">Wednesday, 19 May 2027</p>
+        </div>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span>✦</span>
+        </div>
+
+        <div class="detail-group">
+          <p class="detail-label i18n-eyebrow" data-i18n="muhurthamLabel">MUHURTHAM</p>
+          <p class="detail-value detail-value-ink i18n-text" data-i18n="muhurthamValue">9:30 AM – 10:30 AM</p>
+        </div>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span>✦</span>
+        </div>
+
+        <div class="detail-group">
+          <p class="detail-label i18n-eyebrow" data-i18n="venueLabel">VENUE</p>
+          <p class="detail-value i18n-text" data-i18n="venueValue">
+            Prasanna Lakshmi Kalyana Mandapam, Palakkad
+          </p>
+        </div>
+
+        <div class="details-actions">
+          <a
+            id="directionsBtn"
+            href="https://www.google.com/maps/dir/?api=1&destination=Prasanna+Lakshmi+Kalyana+Mandapam,+Palakkad,+Kerala&travelmode=driving"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="action-btn btn-maroon i18n-text"
+            data-i18n="getDirections">
+            📍 Get Directions
+          </a>
+
+          <button
+            id="saveDateBtn"
+            type="button"
+            class="action-btn btn-cream-gold i18n-text"
+            data-i18n="saveDate">
+            📅 Save the Date (.ics)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. LIVE COUNTDOWN SECTION (HANGING GOLDEN LANTERNS) -->
+    <section id="countdownSection" class="section-wrap" aria-label="Live Wedding Countdown">
+      <p class="section-eyebrow i18n-eyebrow" data-i18n="countdownEyebrow">COUNTING DOWN TO FOREVER</p>
+      <h2 class="section-script-title i18n-script" data-i18n="countdownTitle">The Auspicious Day</h2>
+
+      <div class="lantern-stage">
+        <div class="lantern-rail" aria-hidden="true"></div>
+        <div class="lantern-grid">
+          <div class="lantern-column">
+            <div class="lantern-string" aria-hidden="true"></div>
+            <div class="lantern-cap" aria-hidden="true"></div>
+            <div class="lantern-body">
+              <span id="cdDays" class="lantern-num">---</span>
+              <span class="lantern-label i18n-text" data-i18n="unitDays">DAYS</span>
+            </div>
+            <div class="lantern-base" aria-hidden="true"></div>
+            <div class="lantern-tassel" aria-hidden="true"></div>
+          </div>
+
+          <div class="lantern-column">
+            <div class="lantern-string" aria-hidden="true"></div>
+            <div class="lantern-cap" aria-hidden="true"></div>
+            <div class="lantern-body">
+              <span id="cdHours" class="lantern-num">--</span>
+              <span class="lantern-label i18n-text" data-i18n="unitHours">HOURS</span>
+            </div>
+            <div class="lantern-base" aria-hidden="true"></div>
+            <div class="lantern-tassel" aria-hidden="true"></div>
+          </div>
+
+          <div class="lantern-column">
+            <div class="lantern-string" aria-hidden="true"></div>
+            <div class="lantern-cap" aria-hidden="true"></div>
+            <div class="lantern-body">
+              <span id="cdMins" class="lantern-num">--</span>
+              <span class="lantern-label i18n-text" data-i18n="unitMins">MINS</span>
+            </div>
+            <div class="lantern-base" aria-hidden="true"></div>
+            <div class="lantern-tassel" aria-hidden="true"></div>
+          </div>
+
+          <div class="lantern-column">
+            <div class="lantern-string" aria-hidden="true"></div>
+            <div class="lantern-cap" aria-hidden="true"></div>
+            <div class="lantern-body">
+              <span id="cdSecs" class="lantern-num">--</span>
+              <span class="lantern-label i18n-text" data-i18n="unitSecs">SECS</span>
+            </div>
+            <div class="lantern-base" aria-hidden="true"></div>
+            <div class="lantern-tassel" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CLOSING PRAYER CARD & ROYAL FOOTER -->
+    <footer id="footerSection" aria-label="Closing Blessing and Footer">
+      <div class="prayer-wrap">
+        <div class="prayer-card">
+          <div class="prayer-icon" aria-hidden="true">✦</div>
+          <p class="prayer-text i18n-text" data-i18n="closingPrayer">
+            We look forward to celebrating this joyous occasion with you and your family.
+          </p>
+          <p class="prayer-signoff i18n-eyebrow" data-i18n="closingSignoff">
+            With Warm Regards From Both Families
+          </p>
+        </div>
+      </div>
+
+      <div class="royal-footer">
+        <div class="footer-monogram" aria-hidden="true">P &amp; K</div>
+        <p class="footer-couple i18n-script" data-i18n="coupleNamesInline">
+          Prathibha Das &amp; Krishnakumar
+        </p>
+        <p class="footer-date-city i18n-text" data-i18n="footerMeta">
+          19 May 2027 • Palakkad
+        </p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Non-Blocking Toast Notification -->
+  <div id="toastPill" class="toast-pill" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         SINGLE CONFIGURATION OBJECT
+         ======================================================================= */
+      const CONFIG = {
+        couplePhoto: 'couple.png',
+        dateRevealVideo: 'date_reveal.mp4',
+        weddingDateISO: '2027-05-19T09:30:00+05:30',
+        directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Prasanna+Lakshmi+Kalyana+Mandapam,+Palakkad,+Kerala&travelmode=driving'
+      };
+
+      /* =======================================================================
+         BILINGUAL DICTIONARY (ENGLISH & AUTHENTIC MALAYALAM)
+         ======================================================================= */
+      const TRANSLATIONS = {
+        en: {
+          toggleBtn: '✦ മലയാളം',
+          coverBtn: 'Cover',
+          invocation: '|| Shree Ganeshaya Namah ||',
+          heroEyebrow: 'WEDDING INVITATION',
+          heroTogether: 'Together with their families',
+          brideName: 'Prathibha Das',
+          groomName: 'Krishnakumar',
+          coupleNamesInline: 'Prathibha Das &amp; Krishnakumar',
+          cardInvited: 'You Are Cordially Invited',
+          tapSealCue: '✦ TAP SEAL TO OPEN ✦',
+          heroDateCity: 'Wednesday, 19 May 2027 &nbsp;•&nbsp; Palakkad',
+          scrollCue: 'Scroll to view details ↓',
+          familyEyebrow: 'WITH THE BLESSINGS OF OUR FAMILIES',
+          familyTitle: 'Two Families, One Celebration',
+          familySubtitle: 'Honoring the cherished heritage and generations that unite us.',
+          brideRole: 'THE BRIDE',
+          brideResidence: 'Jayavilas',
+          daughterOf: 'DAUGHTER OF',
+          brideParents: 'Sri. Kesavadas M. &amp; Smt. Preethi Kesavadas',
+          granddaughterOf: 'GRANDDAUGHTER OF',
+          brideGrandparents: 'Late Smt. Manikkath Jayadevi Amma &amp; Late Sri. Nambrath Ramachandran Nair',
+          thirdGenOf: 'THIRD GENERATION OF',
+          brideThirdGen: 'Gouriyamma &amp; Late Narayanan Nair<br />Preethi Nivas, Keralassery',
+          groomRole: 'THE GROOM',
+          groomResidence: 'Krishnarjun Nivas, Chelakkara',
+          sonOf: 'SON OF',
+          groomParents: 'Late Sri. Narayanankutty M &amp; Smt. Binu Narayanankutty',
+          grandsonOf: 'GRANDSON OF',
+          groomGrandparents: 'Late Poonkavanath Narayanan Nair &amp; Late Moothedath Sarojini Amma',
+          groomThirdGen: 'Late Konnottu Viswanathan Pillai &amp; Thiruthiyil Anandavally',
+          portraitEyebrow: 'THE BRIDE &amp; GROOM',
+          portraitTitle: 'Two Hearts, One Journey',
+          portraitSubtitle: 'Two families, one celebration of love',
+          revealEyebrow: 'SAVE THE DATE',
+          revealTitle: 'The Wedding Day',
+          tapToReplay: 'Tap video to replay',
+          dateLabel: 'DATE',
+          dateValue: 'Wednesday, 19 May 2027',
+          muhurthamLabel: 'MUHURTHAM',
+          muhurthamValue: '9:30 AM – 10:30 AM',
+          venueLabel: 'VENUE',
+          venueValue: 'Prasanna Lakshmi Kalyana Mandapam, Palakkad',
+          getDirections: '📍 Get Directions',
+          saveDate: '📅 Save the Date (.ics)',
+          countdownEyebrow: 'COUNTING DOWN TO FOREVER',
+          countdownTitle: 'The Auspicious Day',
+          unitDays: 'DAYS',
+          unitHours: 'HOURS',
+          unitMins: 'MINS',
+          unitSecs: 'SECS',
+          closingPrayer: 'We look forward to celebrating this joyous occasion with you and your family.',
+          closingSignoff: 'With Warm Regards From Both Families',
+          footerMeta: '19 May 2027 • Palakkad',
+          toastCalendar: 'Wedding calendar invite (.ics) downloaded!'
+        },
+        ml: {
+          toggleBtn: '✦ English',
+          coverBtn: 'കവർ',
+          invocation: '|| ശ്രീ ഗണേശായ നമഃ ||',
+          heroEyebrow: 'വിവാഹ ക്ഷണപത്രം',
+          heroTogether: 'കുടുംബാംഗങ്ങളുടെ അനുഗ്രഹത്തോടെ',
+          brideName: 'പ്രതിഭാ ദാസ്',
+          groomName: 'കൃഷ്ണകുമാർ',
+          coupleNamesInline: 'പ്രതിഭാ ദാസ് &amp; കൃഷ്ണകുമാർ',
+          cardInvited: 'ഹൃദയപൂർവ്വം ക്ഷണിക്കുന്നു',
+          tapSealCue: '✦ തുറക്കാൻ ടാപ്പ് ചെയ്യുക ✦',
+          heroDateCity: 'ബുധനാഴ്ച, 19 മേയ് 2027 &nbsp;•&nbsp; പാലക്കാട്',
+          scrollCue: 'വിശദാംശങ്ങൾ കാണാൻ താഴേക്ക് സ്ക്രോൾ ചെയ്യുക ↓',
+          familyEyebrow: 'കുടുംബാംഗങ്ങളുടെ അനുഗ്രഹത്തോടെ',
+          familyTitle: 'രണ്ട് കുടുംബങ്ങൾ, ഒരു ആഘോഷം',
+          familySubtitle: 'ഞങ്ങളെ ഒന്നിപ്പിക്കുന്ന പ്രിയപ്പെട്ട പാരമ്പര്യത്തെയും തലമുറകളെയും ആദരിക്കുന്നു.',
+          brideRole: 'വധു',
+          brideResidence: 'ജയവിലാസ്',
+          daughterOf: 'മകൾ',
+          brideParents: 'ശ്രീ. കേശവദാസ് എം. &amp; ശ്രീമതി. പ്രീതി കേശവദാസ്',
+          granddaughterOf: 'ചെറുമകൾ',
+          brideGrandparents: 'പരേതയായ ശ്രീമതി. മാണിക്കത്ത് ജയദേവി അമ്മ &amp; പരേതനായ ശ്രീ. നമ്പ്രത്ത് രാമചന്ദ്രൻ നായർ',
+          thirdGenOf: 'മൂന്നാം തലമുറ',
+          brideThirdGen: 'ഗൗരിയമ്മ &amp; പരേതനായ നാരായണൻ നായർ<br />പ്രീതി നിവാസ്, കേരളശ്ശേരി',
+          groomRole: 'വരൻ',
+          groomResidence: 'കൃഷ്ണാർജുൻ നിവാസ്, ചേലക്കര',
+          sonOf: 'മകൻ',
+          groomParents: 'പരേതനായ ശ്രീ. നാരായണൻകുട്ടി എം. &amp; ശ്രീമതി. ബിനു നാരായണൻകുട്ടി',
+          grandsonOf: 'ചെറുമകൻ',
+          groomGrandparents: 'പരേതനായ പൂങ്കാവനത്ത് നാരായണൻ നായർ &amp; പരേതയായ മൂത്തേടത്ത് സരോജിനി അമ്മ',
+          groomThirdGen: 'പരേതനായ കൊന്നോട്ട് വിശ്വനാഥൻ പിള്ള &amp; തിരുത്തിയിൽ ആനന്ദവല്ലി',
+          portraitEyebrow: 'വധൂവരന്മാർ',
+          portraitTitle: 'ഒരുമയുടെ ശുഭയാത്ര',
+          portraitSubtitle: 'രണ്ട് കുടുംബങ്ങൾ, ഒരു സ്നേഹോത്സവം',
+          revealEyebrow: 'തീയതി കുറിച്ചുവെക്കൂ',
+          revealTitle: 'വിവാഹദിനം',
+          tapToReplay: 'വീണ്ടും കാണാൻ വീഡിയോയിൽ ടാപ്പ് ചെയ്യുക',
+          dateLabel: 'തീയതി',
+          dateValue: 'ബുധൻ, 19 മേയ് 2027',
+          muhurthamLabel: 'മുഹൂർത്തം',
+          muhurthamValue: 'രാവിലെ 9:30 – 10:30',
+          venueLabel: 'വേദി',
+          venueValue: 'പ്രസന്ന ലക്ഷ്മി കല്യാണ മണ്ഡപം, പാലക്കാട്',
+          getDirections: '📍 വഴി കാണുക',
+          saveDate: '📅 കലണ്ടറിൽ ചേർക്കുക',
+          countdownEyebrow: 'ശുഭമുഹൂർത്തത്തിലേക്ക്',
+          countdownTitle: 'ആ ശുഭദിനം',
+          unitDays: 'ദിവസം',
+          unitHours: 'മണിക്കൂർ',
+          unitMins: 'മിനിറ്റ്',
+          unitSecs: 'സെക്കൻഡ്',
+          closingPrayer: 'ഈ സന്തോഷകരമായ ശുഭമുഹൂർത്തം നിങ്ങളോടും കുടുംബത്തോടുമൊപ്പം ആഘോഷിക്കാൻ ഞങ്ങൾ ഹൃദയപൂർവ്വം കാത്തിരിക്കുന്നു.',
+          closingSignoff: 'ഇരു കുടുംബങ്ങളുടെയും സ്നേഹപൂർവ്വമുള്ള ആശംസകളോടെ',
+          footerMeta: '19 മേയ് 2027 • പാലക്കാട്',
+          toastCalendar: 'വിവാഹ തീയതി കലണ്ടർ ഫയൽ (.ics) ഡൗൺലോഡ് ചെയ്തു!'
+        }
+      };
+
+      /* =======================================================================
+         DOM ELEMENTS & STATE
+         ======================================================================= */
+      let currentLang = 'en';
+      let hasDateVideoAutoPlayed = false;
+      let toastTimer = null;
+      let isOpeningSequenceActive = false;
+      let openingTimers = [];
+
+      const langToggleBtn = document.getElementById('langToggleBtn');
+      const coverReplayBtn = document.getElementById('coverReplayBtn');
+      const openingCover = document.getElementById('openingCover');
+      const coverHeaderEmblem = document.getElementById('coverHeaderEmblem');
+      const envelopeStage = document.getElementById('envelopeStage');
+      const sealAnchor = document.getElementById('sealAnchor');
+      const openSealBtn = document.getElementById('openSealBtn');
+      const coverTapPill = document.getElementById('coverTapPill');
+      const sparkleBurstLayer = document.getElementById('sparkleBurstLayer');
+      const coupleImg = document.getElementById('coupleImg');
+      const portraitFallback = document.getElementById('portraitFallback');
+      const dateVideoShell = document.getElementById('dateVideoShell');
+      const dateRevealVideo = document.getElementById('dateRevealVideo');
+      const directionsBtn = document.getElementById('directionsBtn');
+      const saveDateBtn = document.getElementById('saveDateBtn');
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMins = document.getElementById('cdMins');
+      const cdSecs = document.getElementById('cdSecs');
+      const toastPill = document.getElementById('toastPill');
+
+      if (directionsBtn && CONFIG.directionsUrl) {
+        directionsBtn.href = CONFIG.directionsUrl;
+      }
+
+      if (dateRevealVideo && CONFIG.dateRevealVideo) {
+        dateRevealVideo.src = CONFIG.dateRevealVideo;
+      }
+
+      /* =======================================================================
+         3D ROYAL ENVELOPE OPENING COVER (4-STAGE 2.8s CHOREOGRAPHY)
+         ======================================================================= */
+      function clearOpeningTimers() {
+        openingTimers.forEach(function (id) {
+          clearTimeout(id);
+        });
+        openingTimers = [];
+      }
+
+      function spawnOpeningBurst() {
+        if (!sparkleBurstLayer) return;
+        sparkleBurstLayer.innerHTML = '';
+
+        // 24 golden dust sparkles radiating from the wax seal
+        const sparkleCount = 24;
+        for (let i = 0; i < sparkleCount; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'gold-sparkle';
+          const angle = (Math.PI * 2 * i) / sparkleCount + (Math.random() - 0.5) * 0.25;
+          const dist = 68 + Math.random() * 104;
+          const size = 3.5 + Math.random() * 4.5;
+          dot.style.width = size + 'px';
+          dot.style.height = size + 'px';
+          dot.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+          dot.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+          dot.style.animationDelay = (Math.random() * 0.1) + 's';
+          sparkleBurstLayer.appendChild(dot);
+        }
+
+        // 12 soft rose & jasmine petals swirling outward from the seal
+        const petalColors = ['#f4b6c2', '#e598a8', '#fff6e8', '#f2d59b'];
+        const petalCount = 12;
+        for (let j = 0; j < petalCount; j++) {
+          const petal = document.createElement('span');
+          petal.className = 'seal-burst-petal';
+          const angle = (Math.PI * 2 * j) / petalCount + (Math.random() - 0.5) * 0.35;
+          const dist = 90 + Math.random() * 112;
+          const w = 10 + Math.random() * 6;
+          const h = 7 + Math.random() * 5;
+          petal.style.width = w + 'px';
+          petal.style.height = h + 'px';
+          petal.style.backgroundColor = petalColors[j % petalColors.length];
+          petal.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+          petal.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+          petal.style.setProperty('--rot', ((Math.random() > 0.5 ? 1 : -1) * (140 + Math.random() * 160)) + 'deg');
+          petal.style.animationDelay = (0.04 + Math.random() * 0.14) + 's';
+          sparkleBurstLayer.appendChild(petal);
+        }
+
+        openingTimers.push(
+          setTimeout(function () {
+            if (sparkleBurstLayer) sparkleBurstLayer.innerHTML = '';
+          }, 1450)
+        );
+      }
+
+      function openInvitationCover() {
+        if (!openingCover || isOpeningSequenceActive || openingCover.classList.contains('is-open')) return;
+        isOpeningSequenceActive = true;
+        clearOpeningTimers();
+
+        // Stage 1 (0ms – 350ms): Seal press, burst, immediately fade out heading & tap pill
+        if (openSealBtn) openSealBtn.classList.add('is-pressing');
+        openingCover.classList.add('stage-1');
+        spawnOpeningBurst();
+
+        openingTimers.push(
+          setTimeout(function () {
+            if (openSealBtn) openSealBtn.classList.remove('is-pressing');
+            if (sealAnchor) sealAnchor.classList.add('seal-lifting');
+          }, 150)
+        );
+
+        // Stage 2 (320ms): 3D top triangular flap smoothly rotates upward (180deg)
+        openingTimers.push(
+          setTimeout(function () {
+            openingCover.classList.add('stage-2');
+          }, 320)
+        );
+
+        // Halfway through flap flip (580ms): drop flap z-index to 1 so it sits cleanly behind rising card
+        openingTimers.push(
+          setTimeout(function () {
+            openingCover.classList.add('flap-behind');
+          }, 580)
+        );
+
+        // Stage 3 (650ms – 1950ms): Golden glow blooms & ivory card glides out clearly in front of gold flap
+        openingTimers.push(
+          setTimeout(function () {
+            openingCover.classList.add('stage-3');
+          }, 650)
+        );
+
+        // Stage 4 (1950ms – 2750ms): Envelope fades down/out while card dissolves smoothly into Hero card
+        openingTimers.push(
+          setTimeout(function () {
+            openingCover.classList.add('stage-4');
+            document.body.classList.add('hero-rising', 'hero-revealed');
+          }, 1950)
+        );
+
+        // Completion (2750ms): Hide cover cleanly, unlock scrolling & show top-right "Cover" replay button
+        openingTimers.push(
+          setTimeout(function () {
+            openingCover.classList.add('is-open');
+            document.body.classList.remove('cover-locked');
+            if (coverReplayBtn) {
+              coverReplayBtn.classList.add('is-visible');
+            }
+            isOpeningSequenceActive = false;
+          }, 2750)
+        );
+      }
+
+      function showInvitationCover() {
+        if (!openingCover) return;
+        clearOpeningTimers();
+        isOpeningSequenceActive = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        openingCover.classList.remove('is-open', 'stage-1', 'stage-2', 'flap-behind', 'stage-3', 'stage-4');
+        if (sealAnchor) sealAnchor.classList.remove('seal-lifting');
+        if (openSealBtn) openSealBtn.classList.remove('is-pressing');
+        document.body.classList.remove('hero-rising', 'hero-revealed');
+        document.body.classList.add('cover-locked');
+
+        if (coverReplayBtn) {
+          coverReplayBtn.classList.remove('is-visible');
+        }
+      }
+
+      if (openSealBtn) {
+        openSealBtn.addEventListener('click', function (event) {
+          event.stopPropagation();
+          openInvitationCover();
+        });
+      }
+
+      if (envelopeStage) {
+        envelopeStage.addEventListener('click', function (event) {
+          event.stopPropagation();
+          openInvitationCover();
+        });
+      }
+
+      if (coverTapPill) {
+        coverTapPill.addEventListener('click', function (event) {
+          event.stopPropagation();
+          openInvitationCover();
+        });
+      }
+
+      if (coverHeaderEmblem) {
+        coverHeaderEmblem.addEventListener('click', openInvitationCover);
+        coverHeaderEmblem.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openInvitationCover();
+          }
+        });
+      }
+
+      if (openingCover) {
+        openingCover.addEventListener('click', function (event) {
+          if (event.target === openingCover) {
+            openInvitationCover();
+          }
+        });
+      }
+
+      if (coverReplayBtn) {
+        coverReplayBtn.addEventListener('click', showInvitationCover);
+      }
+
+      /* =======================================================================
+         COUPLE PORTRAIT (couple.png) WITH GRACEFUL MONOGRAM FALLBACK
+         ======================================================================= */
+      function showPortraitFallback() {
+        if (coupleImg) coupleImg.style.display = 'none';
+        if (portraitFallback) portraitFallback.classList.add('is-visible');
+      }
+
+      function showPortraitImage() {
+        if (coupleImg) coupleImg.style.display = 'block';
+        if (portraitFallback) portraitFallback.classList.remove('is-visible');
+      }
+
+      if (coupleImg) {
+        coupleImg.addEventListener('error', showPortraitFallback);
+        coupleImg.addEventListener('load', function () {
+          if (coupleImg.naturalWidth > 0) {
+            showPortraitImage();
+          } else {
+            showPortraitFallback();
+          }
+        });
+
+        coupleImg.src = CONFIG.couplePhoto;
+
+        if (coupleImg.complete) {
+          if (coupleImg.naturalWidth > 0) {
+            showPortraitImage();
+          } else {
+            showPortraitFallback();
+          }
+        }
+      }
+
+      /* =======================================================================
+         3D DATE REVEAL VIDEO (date_reveal.mp4) — AUTOPLAY ONCE & TAP TO REPLAY
+         ======================================================================= */
+      function replayDateVideo() {
+        if (!dateRevealVideo) return;
+        try {
+          dateRevealVideo.currentTime = 0;
+          const playPromise = dateRevealVideo.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function () {});
+          }
+        } catch (err) {
+          /* Silently ignore playback restrictions */
+        }
+      }
+
+      if (dateRevealVideo && 'IntersectionObserver' in window) {
+        const videoObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting && !hasDateVideoAutoPlayed) {
+                hasDateVideoAutoPlayed = true;
+                try {
+                  const p = dateRevealVideo.play();
+                  if (p && typeof p.catch === 'function') {
+                    p.catch(function () {});
+                  }
+                } catch (err) {
+                  /* Silently ignore autoplay block */
+                }
+              }
+            });
+          },
+          { threshold: 0.45 }
+        );
+        videoObserver.observe(dateRevealVideo);
+      }
+
+      if (dateVideoShell) {
+        dateVideoShell.addEventListener('click', replayDateVideo);
+        dateVideoShell.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            replayDateVideo();
+          }
+        });
+      }
+
+      /* =======================================================================
+         BILINGUAL SWITCHER (ENGLISH <-> MALAYALAM)
+         ======================================================================= */
+      function applyLanguage(lang) {
+        currentLang = lang === 'ml' ? 'ml' : 'en';
+        const dict = TRANSLATIONS[currentLang];
+
+        document.documentElement.lang = currentLang;
+        document.body.classList.toggle('lang-ml', currentLang === 'ml');
+
+        if (langToggleBtn) {
+          langToggleBtn.textContent = dict.toggleBtn;
+        }
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+      }
+
+      if (langToggleBtn) {
+        langToggleBtn.addEventListener('click', function () {
+          applyLanguage(currentLang === 'en' ? 'ml' : 'en');
+        });
+      }
+
+      /* =======================================================================
+         TOAST NOTIFICATION HELPER
+         ======================================================================= */
+      function showToast(msg) {
+        if (!toastPill) return;
+        toastPill.textContent = msg;
+        toastPill.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastPill.classList.remove('is-visible');
+        }, 3200);
+      }
+
+      /* =======================================================================
+         SAVE THE DATE (.ICS DOWNLOAD — 19 MAY 2027, 9:30 AM – 10:30 AM IST)
+         ======================================================================= */
+      if (saveDateBtn) {
+        saveDateBtn.addEventListener('click', function () {
+          const icsContent = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Prathibha Das & Krishnakumar Wedding//EN',
+            'CALSCALE:GREGORIAN',
+            'BEGIN:VEVENT',
+            'UID:wedding-prathibha-das-krishnakumar-20270519@invite',
+            'DTSTAMP:20261126T000000Z',
+            'DTSTART:20270519T040000Z',
+            'DTEND:20270519T050000Z',
+            'SUMMARY:Prathibha Das & Krishnakumar Wedding',
+            'LOCATION:Prasanna Lakshmi Kalyana Mandapam, Palakkad, Kerala',
+            'DESCRIPTION:Wedding ceremony of Prathibha Das & Krishnakumar. Muhurtham: 9:30 AM - 10:30 AM IST at Prasanna Lakshmi Kalyana Mandapam, Palakkad.',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+
+          try {
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const blobUrl = URL.createObjectURL(blob);
+            const anchor = document.createElement('a');
+            anchor.href = blobUrl;
+            anchor.download = 'Prathibha-Das-and-Krishnakumar-Wedding.ics';
+            document.body.appendChild(anchor);
+            anchor.click();
+            document.body.removeChild(anchor);
+            setTimeout(function () {
+              URL.revokeObjectURL(blobUrl);
+            }, 1000);
+            showToast(TRANSLATIONS[currentLang].toastCalendar);
+          } catch (err) {
+            showToast('Wednesday, 19 May 2027 • 9:30 AM – 10:30 AM IST');
+          }
+        });
+      }
+
+      /* =======================================================================
+         LIVE 1-SECOND COUNTDOWN TO 19 MAY 2027 09:30:00 IST
+         ======================================================================= */
+      const targetTime = new Date(CONFIG.weddingDateISO).getTime();
+
+      function updateCountdown() {
+        const diff = Math.max(0, targetTime - Date.now());
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff / 3600000) % 24);
+        const mins = Math.floor((diff / 60000) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        if (cdDays) cdDays.textContent = String(days).padStart(2, '0');
+        if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
+        if (cdMins) cdMins.textContent = String(mins).padStart(2, '0');
+        if (cdSecs) cdSecs.textContent = String(secs).padStart(2, '0');
+      }
+
+      /* =======================================================================
+         CONTINUOUS FLOWING FLOWER PETALS ENGINE (START TO END)
+         ======================================================================= */
+      function initFlowingPetals() {
+        const canvas = document.getElementById('petalCanvas');
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const PETAL_PALETTE = [
+          { fill: 'rgba(244, 182, 194, 0.72)', vein: 'rgba(255, 228, 234, 0.45)' },
+          { fill: 'rgba(229, 152, 168, 0.65)', vein: 'rgba(255, 214, 224, 0.38)' },
+          { fill: 'rgba(255, 246, 232, 0.78)', vein: 'rgba(232, 212, 178, 0.42)' },
+          { fill: 'rgba(218, 179, 98, 0.55)',  vein: 'rgba(255, 242, 204, 0.45)' }
+        ];
+
+        let viewW = window.innerWidth;
+        let viewH = window.innerHeight;
+        let petals = [];
+        let lastFrameTime = 0;
+
+        function getTargetCount() {
+          return window.innerWidth < 640 ? 28 : 40;
+        }
+
+        function createPetal(randomY) {
+          const palettePick = Math.random();
+          let color;
+          if (palettePick < 0.36) {
+            color = PETAL_PALETTE[0];
+          } else if (palettePick < 0.66) {
+            color = PETAL_PALETTE[1];
+          } else if (palettePick < 0.90) {
+            color = PETAL_PALETTE[2];
+          } else {
+            color = PETAL_PALETTE[3];
+          }
+
+          const size = 7 + Math.random() * 7.5;
+          return {
+            x: Math.random() * viewW,
+            y: randomY ? Math.random() * viewH : -size * 2 - Math.random() * 40,
+            size: size,
+            speedY: 0.42 + Math.random() * 0.62,
+            driftX: (Math.random() - 0.42) * 0.32,
+            swayAmp: 0.35 + Math.random() * 0.65,
+            swaySpeed: 0.008 + Math.random() * 0.012,
+            swayPhase: Math.random() * Math.PI * 2,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.02,
+            flip: Math.random() * Math.PI * 2,
+            flipSpeed: 0.014 + Math.random() * 0.022,
+            color: color
+          };
+        }
+
+        function resizeCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          viewW = window.innerWidth;
+          viewH = window.innerHeight;
+          canvas.width = Math.floor(viewW * dpr);
+          canvas.height = Math.floor(viewH * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const targetCount = getTargetCount();
+          while (petals.length < targetCount) {
+            petals.push(createPetal(true));
+          }
+          if (petals.length > targetCount) {
+            petals.length = targetCount;
+          }
+        }
+
+        function drawOrganicPetal(p) {
+          const s = p.size;
+          const flipScaleY = 0.32 + 0.68 * Math.abs(Math.cos(p.flip));
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.scale(1, flipScaleY);
+
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 0.95);
+          ctx.bezierCurveTo(s * 0.78, -s * 0.72, s * 0.88, s * 0.32, 0, s * 0.95);
+          ctx.bezierCurveTo(-s * 0.88, s * 0.32, -s * 0.78, -s * 0.72, 0, -s * 0.95);
+          ctx.closePath();
+          ctx.fillStyle = p.color.fill;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 0.65);
+          ctx.quadraticCurveTo(s * 0.14, 0, 0, s * 0.68);
+          ctx.strokeStyle = p.color.vein;
+          ctx.lineWidth = 0.75;
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        function animatePetals(timestamp) {
+          try {
+            const dt = lastFrameTime ? Math.min((timestamp - lastFrameTime) / 16.67, 2.2) : 1;
+            lastFrameTime = timestamp;
+
+            ctx.clearRect(0, 0, viewW, viewH);
+
+            for (let i = 0; i < petals.length; i++) {
+              const p = petals[i];
+              p.swayPhase += p.swaySpeed * dt;
+              p.x += (p.driftX + Math.sin(p.swayPhase) * p.swayAmp) * dt;
+              p.y += p.speedY * dt;
+              p.rot += p.rotSpeed * dt;
+              p.flip += p.flipSpeed * dt;
+
+              if (p.y > viewH + p.size * 2.5) {
+                petals[i] = createPetal(false);
+                continue;
+              }
+              if (p.x > viewW + p.size * 2) {
+                p.x = -p.size * 2;
+              } else if (p.x < -p.size * 2) {
+                p.x = viewW + p.size * 2;
+              }
+
+              drawOrganicPetal(p);
+            }
+          } catch (err) {
+            /* Keep animation resilient */
+          }
+
+          window.requestAnimationFrame(animatePetals);
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        window.requestAnimationFrame(animatePetals);
+      }
+
+      window.onload = function () {
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        initFlowingPetals();
+      };
+    })();
+  </script>
+</body>
+</html>
